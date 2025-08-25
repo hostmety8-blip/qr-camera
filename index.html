@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>هک شدی!</title>
+  <style>
+    body {
+      margin:0;
+      background: black;
+      color: lime;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    h1 { font-size: 40px; margin-top: 20px; }
+    video { width: 90%; max-width: 400px; margin-top: 20px; border:2px solid lime; border-radius:10px; }
+  </style>
+</head>
+<body>
+  <h1>هک شدی!</h1>
+  <video id="cam" autoplay playsinline></video>
+
+  <script>
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => document.getElementById("cam").srcObject = stream)
+      .catch(err => alert("اجازه دسترسی به دوربین داده نشد!"));
+  </script>
+</body>
+</html>
